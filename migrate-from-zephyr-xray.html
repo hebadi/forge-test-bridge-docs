@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playwright, Cypress &amp; JUnit Test Reporting for Jira Cloud (Zephyr &amp; Xray Alternative) | ForgeTest Bridge</title>
+    <meta
+      name="description"
+      content="Replace heavy legacy Jira test management suites with ForgeTest Bridge: 100% Atlassian Forge CI test reporting for Playwright, Cypress, and JUnit XML with auto Jira traceability and 60–72% lower pricing."
+    />
+    <link rel="canonical" href="https://hebadi.github.io/forge-test-bridge-docs/migrate-from-zephyr-xray.html" />
+    <meta property="og:title" content="Lightweight Jira CI Test Reporting on Atlassian Forge | ForgeTest Bridge" />
+    <meta property="og:description" content="Stream HMAC-signed Playwright, Cypress, and JUnit results directly into Jira Cloud on Atlassian Forge. Free for 1–10 users; $1.75/user/mo for 11–100." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hebadi.github.io/forge-test-bridge-docs/migrate-from-zephyr-xray.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does ForgeTest Bridge require an external server or SaaS account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. CI pipelines post HMAC-SHA256 signed Playwright, Cypress, or JUnit XML reports directly to your tenant-isolated Atlassian Forge Web Trigger, storing everything inside Forge App Storage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does ForgeTest Bridge link CI tests to Jira issues?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ForgeTest Bridge automatically parses Jira issue keys (such as PROJ-123) from test titles, tags, and XML suite names and renders live pass/fail/flakiness panels directly inside each Jira issue."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">ForgeTest Bridge</a>
+        <nav class="nav-links">
+          <a href="./index.html">Overview</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./migrate-from-zephyr-xray.html">Zephyr/Xray Migration</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="eyebrow">CI-First Jira Test Reporting · 100% Pure Atlassian Forge · Signed Web Trigger</div>
+          <h1>Stop Paying $6+/Seat for Manual QA Suites When Your Tests Already Run in CI.</h1>
+          <p>
+            Modern engineering teams write tests in Playwright, Cypress, Vitest, Pytest, and JUnit — not manual Jira test-case forms.
+            <strong>ForgeTest Bridge</strong> ingests your CI reports directly into Jira Cloud via a signed Atlassian Forge Web Trigger,
+            tracks flakiness &amp; regressions automatically, and cuts Jira test-reporting spend by 60–72%.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>ForgeTest Bridge vs. Legacy Jira Test Suites</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Criteria</th>
+                <th>ForgeTest Bridge</th>
+                <th>Legacy Manual-First Jira Test Add-ons</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Workflow</strong></td>
+                <td>Automated CI ingestion (Playwright JSON, Cypress, JUnit XML)</td>
+                <td>Heavy custom issue types &amp; manual test execution spreadsheets</td>
+              </tr>
+              <tr>
+                <td><strong>Architecture &amp; Storage</strong></td>
+                <td>100% Atlassian Forge (<code>storage:app</code>, zero outbound egress)</td>
+                <td>External vendor servers &amp; separate SaaS databases</td>
+              </tr>
+              <tr>
+                <td><strong>11–100 Seat Pricing</strong></td>
+                <td><code>$1.75/user/mo</code> ($131.25/mo at 75 seats)</td>
+                <td><code>$5.50–$6.35/user/mo</code> ($412–$476/mo at 75 seats)</td>
+              </tr>
+              <tr>
+                <td><strong>1–10 Seat Tier</strong></td>
+                <td><code>$0/mo flat</code></td>
+                <td><code>$10/mo flat</code></td>
+              </tr>
+              <tr>
+                <td><strong>Flakiness &amp; Regression Detection</strong></td>
+                <td>Deterministic pass-to-fail flip &amp; rolling flake-rate scoring</td>
+                <td>Often requires higher enterprise tier or external BI exports</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>5-Minute Migration Checklist</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>1. Import Existing Links</h3>
+              <p>Export your current Zephyr Essential CSV and load it into ForgeTest Bridge's 1-click importer to preserve Jira requirement traceability.</p>
+            </div>
+            <div class="card">
+              <h3>2. Add 1 Signed CI Step</h3>
+              <p>Store your tenant HMAC secret in GitHub Actions / GitLab CI and POST your Playwright JSON, Cypress JSON, or JUnit XML artifact on every merge.</p>
+            </div>
+            <div class="card">
+              <h3>3. Export Compliance Matrices</h3>
+              <p>Inspect live pass rates right inside each Jira issue and download SOC 2 / ISO audit traceability CSVs without leaving Jira Cloud.</p>
+            </div>
+          </div>
+          <p style="margin-top: 24px; font-size: 0.9rem; opacity: 0.8">
+            <strong>Trademark Notice:</strong> Atlassian, Jira, and Forge are trademarks of Atlassian Pty Ltd. Zephyr and Xray are trademarks of their respective owners. ForgeWorklog Labs is an independent Atlassian Marketplace vendor.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ForgeTest Bridge · ForgeWorklog Labs · 100% Pure Atlassian Forge</span>
+        <span><a href="./index.html">Home</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms &amp; EULA</a> · <a href="./support.html">Support (&lt;24h SLA)</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

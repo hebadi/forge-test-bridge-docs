@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hebadi.github.io/forge-test-bridge-docs/sitemap.xml
