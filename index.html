@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ForgeTest Bridge — Native Playwright, Cypress &amp; JUnit Test Reporting for Jira</title>
+    <meta name="description" content="Zero-egress Playwright, Cypress, and JUnit CI test reporting, flakiness scoring, and Jira requirement traceability built 100% on Atlassian Forge." />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">ForgeTest Bridge</a>
+        <nav class="nav-links">
+          <a href="#pricing">Pricing</a>
+          <a href="#setup">5-Min CI Setup</a>
+          <a href="#security">Security</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="eyebrow">100% Pure Atlassian Forge · Runs on Atlassian · Zero External Egress</div>
+          <h1>Playwright, Cypress &amp; JUnit test reporting inside Jira — without manual QA bloat.</h1>
+          <p>Stream signed CI test results directly into Atlassian Forge Storage, auto-link Jira issues from test titles, flag flaky &amp; regressed tests, and export compliance-ready traceability matrices at 60–72% less than legacy test suites.</p>
+          <div class="grid">
+            <div class="card"><h3>Signed Forge Web Trigger</h3><p>Constant-time HMAC-SHA256 verification per Jira installation. Zero external servers or databases.</p></div>
+            <div class="card"><h3>Auto Jira Traceability</h3><p>Detects <code>PROJ-123</code> keys in Playwright, Cypress, and JUnit XML names automatically.</p></div>
+            <div class="card"><h3>1-Click Zephyr Switch</h3><p>Import existing Zephyr Essential CSV exports in seconds and preserve Jira coverage links.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="pricing">
+        <div class="container">
+          <h2>Transparent Atlassian Marketplace Pricing</h2>
+          <p>30-day free trial via Atlassian Marketplace. Annual billing = 10× monthly (2 months free).</p>
+          <table>
+            <thead><tr><th>Jira Cloud User Tier</th><th>Monthly Rate</th><th>Annual Billing</th><th>Included Capabilities</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1–10 users</strong></td><td><code>$0/mo flat</code></td><td><code>$0/yr</code></td><td>Full Playwright, Cypress &amp; JUnit ingestion, flakiness scoring, Jira issue panel &amp; CSV exports</td></tr>
+              <tr><td><strong>11–100 users</strong></td><td><code>$1.75/user/mo</code></td><td><code>10× monthly</code></td><td>72% cheaper than legacy $6.35/user/mo Jira test add-ons</td></tr>
+              <tr><td><strong>101–250 users</strong></td><td><code>$1.15/user/mo</code></td><td><code>10× monthly</code></td><td>65% cheaper than legacy suites · full regression alerts &amp; Zephyr CSV importer</td></tr>
+              <tr><td><strong>251–1,000 users</strong></td><td><code>$0.75/user/mo</code></td><td><code>10× monthly</code></td><td>57% cheaper · unlimited signed CI webhook runs &amp; compliance traceability CSVs</td></tr>
+              <tr><td><strong>1,001+ users</strong></td><td><code>Fixed enterprise tiers</code></td><td><code>10× monthly</code></td><td>Volume-discounted Atlassian Marketplace fixed tiers starting at $1,350/mo (2,000 users)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="setup">
+        <div class="container">
+          <h2>5-Minute GitHub Actions / CI Setup</h2>
+          <pre>SIG=$(printf '%s' "$(cat playwright-report.json)" | openssl dgst -sha256 -hmac "$FORGETEST_SECRET" | awk '{print $2}')
+curl -X POST "$FORGETEST_WEBTRIGGER_URL" \
+  -H "Content-Type: application/json" \
+  -H "X-ForgeTest-Signature: sha256=$SIG" \
+  -H "X-ForgeTest-Format: playwright" \
+  -H "X-ForgeTest-Branch: main" \
+  --data-binary @playwright-report.json</pre>
+        </div>
+      </section>
+      <section class="section" id="security">
+        <div class="container">
+          <h2>Zero-Egress Security Architecture</h2>
+          <p>Built exclusively on Atlassian Forge (<code>nodejs22.x</code>, native UI Kit) with read-only Jira scopes (<code>read:jira-work</code>, <code>read:jira-user</code>) and tenant-isolated Forge App Storage (<code>storage:app</code>). Zero outbound network calls (<code>permissions.external</code> absent).</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ForgeTest Bridge · ForgeWorklog Labs · 100% Pure Atlassian Forge</span>
+        <span><a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms &amp; EULA</a> · <a href="./support.html">Support (&lt;24h SLA)</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
