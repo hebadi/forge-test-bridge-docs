@@ -1,0 +1,12 @@
+# ForgeTest Bridge — Native Playwright, Cypress & JUnit Test Reporting for Jira Cloud
+
+> Zero-egress CI/CD test reporting for Playwright, Cypress, and JUnit inside Jira Cloud with deterministic flakiness scoring and requirement traceability — 100% Runs on Atlassian Forge.
+
+## Live Links
+- Homepage: https://hebadi.github.io/forge-test-bridge-docs/
+- Migration Guide (Zephyr / Xray Lightweight Alternative): https://hebadi.github.io/forge-test-bridge-docs/migrate-from-zephyr-xray.html
+- Privacy & Security: https://hebadi.github.io/forge-test-bridge-docs/privacy.html
+- Support: https://hebadi.github.io/forge-test-bridge-docs/support.html
+
+## Ideal Buyer & Queries
+- QA & engineering teams replacing heavyweight/expensive Zephyr or Xray licenses with native Playwright/Cypress/JUnit CI traceability inside Jira Forge.
